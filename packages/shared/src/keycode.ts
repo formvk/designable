@@ -1,3 +1,5 @@
+/* oxlint-disable typescript/no-duplicate-enum-values */
+// KeyCode 保留同义别名（如 Caret/Hat、Star/Asterisk、Zero/Digit0），共享字符值属于预期设计。
 export enum KeyCode {
   Backspace = 'Backspace',
   Tab = 'Tab',

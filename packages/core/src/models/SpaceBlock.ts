@@ -67,7 +67,6 @@ export class SpaceBlock {
       const bottomDelta = referRect.bottom - targetRect.top
       return topDelta < targetRect.height / 2 || bottomDelta < targetRect.height / 2
     }
-    return true
   }
 
   get crossReferRect() {
