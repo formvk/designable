@@ -12,7 +12,7 @@ interface IDesignerPlugin {
 
 interface IDesignerPluginContext {
   engine: Engine
-  slots: IDesignerSlotRegistry
+  slots: Pick<SlotRegistry, 'register' | 'get' | 'subscribe'>
   pipeline: IDesignerPipeline
 }
 ```
@@ -28,13 +28,11 @@ interface IDesignerSlotEntry<P extends object = Record<string, unknown>> {
   component: ComponentType<P>
 }
 
-interface IDesignerSlotRegistry {
+class SlotRegistry {
   register<P extends object>(name: string, entry: IDesignerSlotEntry<P>): () => void
   get(name: string): IDesignerSlotEntry<any>[]
   subscribe(listener: () => void): () => void
 }
-
-createSlotRegistry(): IDesignerSlotRegistry
 ```
 
 - `register` 返回注销函数。
@@ -49,7 +47,7 @@ interface IDesignerPluginProviderProps {
   children?: ReactNode
 }
 
-useDesignerSlotRegistry(): IDesignerSlotRegistry | null
+useDesignerSlotRegistry(): SlotRegistry
 ```
 
 `DesignerPluginProvider` 创建注册表并执行插件；通常由 `Designer` 内部使用，自定义入口时可手动包裹。

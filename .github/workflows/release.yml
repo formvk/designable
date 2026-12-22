@@ -116,7 +116,9 @@ jobs:
 
       # 工作区协议会在打包时替换为实际版本号；
       # CI 为 detached HEAD，需要 --no-git-checks 跳过分支校验。
-      # 预发布版本使用对应 dist-tag，避免顶掉 latest
+      # 预发布版本使用对应 dist-tag，避免顶掉 latest。
+      # 仓库根 .npmrc 指向 npmmirror 镜像，且 pnpm 不读取 NPM_CONFIG_REGISTRY，
+      # 必须用 --registry 显式指定官方源，否则会带着 npmjs token 发到镜像源并 401
       - name: Publish packages
         env:
           NODE_AUTH_TOKEN: ${{ secrets.FORMVK }}
@@ -129,4 +131,4 @@ jobs:
             tag="${tag%%.*}"
           fi
           echo "publishing $version (dist-tag: $tag)"
-          pnpm -r publish --access public --no-git-checks --tag "$tag"
+          pnpm -r publish --registry https://registry.npmjs.org --access public --no-git-checks --tag "$tag"

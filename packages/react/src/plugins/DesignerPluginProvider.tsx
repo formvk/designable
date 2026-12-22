@@ -3,13 +3,11 @@ import { useLayoutEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { useDesigner } from '../hooks'
-import { createSlotRegistry } from './SlotRegistry'
-import type { IDesignerPipeline, IDesignerPlugin, IDesignerSlotEntry, IDesignerSlotRegistry } from './types'
+import { SlotRegistry } from './SlotRegistry'
+import type { IDesignerPipeline, IDesignerPlugin, IDesignerPluginContext, IDesignerSlotEntry } from './types'
 
-const [DesignerSlotRegistryProvider, useDesignerSlotRegistryContext] =
-  createContextHook<IDesignerSlotRegistry>('DesignerSlotRegistry')
-
-export const useDesignerSlotRegistry = (): IDesignerSlotRegistry | null => useDesignerSlotRegistryContext(true) ?? null
+export const [DesignerSlotRegistryProvider, useDesignerSlotRegistry] =
+  createContextHook<SlotRegistry>('DesignerSlotRegistry')
 
 export interface IDesignerPluginProviderProps {
   plugins?: IDesignerPlugin[]
@@ -23,13 +21,13 @@ export interface IDesignerPluginProviderProps {
  */
 export const DesignerPluginProvider = (props: IDesignerPluginProviderProps) => {
   const engine = useDesigner()
-  const [registry] = useState(createSlotRegistry)
+  const [registry] = useState(() => new SlotRegistry())
 
   useLayoutEffect(() => {
     const disposers: Array<() => void> = []
-    const slots: IDesignerSlotRegistry = {
-      subscribe: registry.subscribe,
-      get: registry.get,
+    const slots: IDesignerPluginContext['slots'] = {
+      subscribe: listener => registry.subscribe(listener),
+      get: name => registry.get(name),
       register<P extends object>(name: string, entry: IDesignerSlotEntry<P>) {
         const dispose = registry.register(name, entry)
         disposers.push(dispose)

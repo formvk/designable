@@ -34,8 +34,8 @@ export const useText = () => {
 
 export const useNodeIdProps = (node?: { id: string }) => {
   const designer = useDesigner()
-  const target = useTreeNode(true)
+  const target = useTreeNode()
   return {
-    [designer.props.nodeIdAttrName]: node ? node.id : target?.id,
+    [designer.props.nodeIdAttrName]: node ? node.id : target.id,
   }
 }

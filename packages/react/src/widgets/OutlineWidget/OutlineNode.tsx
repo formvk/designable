@@ -24,7 +24,7 @@ export interface IOutlineTreeNodeProps {
 export const OutlineTreeNode = observer((props: IOutlineTreeNodeProps) => {
   const { node, workspaceId } = props
   const prefix = usePrefix('outline-tree-node')
-  const ctx = useOutlineNodeContext(true)
+  const ctx = useOutlineNodeContext()
   const selection = useSelection(workspaceId)
   const moveHelper = useMoveHelper(workspaceId)
   const cursor = useCursor()
@@ -85,10 +85,10 @@ export const OutlineTreeNode = observer((props: IOutlineTreeNodeProps) => {
         )}
         <span className={`${prefix}-icon`}>{renderIcon(node)}</span>
         <span className={`${prefix}-title`}>
-          {ctx?.renderTitle ? ctx.renderTitle(node) : <NodeTitleWidget node={node} />}
+          {ctx.renderTitle ? ctx.renderTitle(node) : <NodeTitleWidget node={node} />}
         </span>
         <span className={`${prefix}-actions`} data-click-stop-propagation>
-          {ctx?.renderActions?.(node)}
+          {ctx.renderActions?.(node)}
           {node !== node.root ? (
             <button
               type="button"

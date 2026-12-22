@@ -1,18 +1,14 @@
 import type { Engine, IPipelineUseOptions, PipelineMiddleware } from '@formvk/designable-core'
 import type { ComponentType } from 'react'
 
+import type { SlotRegistry } from './SlotRegistry'
+
 export interface IDesignerSlotEntry<P extends object = Record<string, unknown>> {
   /** 槽位条目唯一标识，同 id 后注册覆盖先注册 */
   id: string
   /** 排序权重，默认 0，升序渲染 */
   order?: number
   component: ComponentType<P>
-}
-
-export interface IDesignerSlotRegistry {
-  register<P extends object>(name: string, entry: IDesignerSlotEntry<P>): () => void
-  get(name: string): IDesignerSlotEntry<any>[]
-  subscribe(listener: () => void): () => void
 }
 
 export interface IDesignerPipeline {
@@ -23,7 +19,7 @@ export interface IDesignerPipeline {
 
 export interface IDesignerPluginContext {
   engine: Engine
-  slots: IDesignerSlotRegistry
+  slots: Pick<SlotRegistry, 'register' | 'get' | 'subscribe'>
   pipeline: IDesignerPipeline
 }
 

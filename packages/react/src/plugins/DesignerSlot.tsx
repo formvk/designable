@@ -3,10 +3,6 @@ import type { ReactNode } from 'react'
 
 import { useDesignerSlotRegistry } from './DesignerPluginProvider'
 
-const EMPTY: never[] = []
-
-const noopSubscribe = (_onStoreChange: () => void) => () => {}
-
 export interface IDesignerSlotProps<P extends object = Record<string, never>> {
   name: string
   props?: P
@@ -19,9 +15,9 @@ export interface IDesignerSlotProps<P extends object = Record<string, never>> {
 export const DesignerSlot = <P extends object = Record<string, never>>(props: IDesignerSlotProps<P>) => {
   const registry = useDesignerSlotRegistry()
   const entries = useSyncExternalStore(
-    registry ? registry.subscribe : noopSubscribe,
-    () => (registry ? registry.get(props.name) : EMPTY),
-    () => (registry ? registry.get(props.name) : EMPTY)
+    registry.subscribe,
+    () => registry.get(props.name),
+    () => registry.get(props.name)
   )
 
   if (!entries.length) return <>{props.fallback}</>
