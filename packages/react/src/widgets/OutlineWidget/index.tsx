@@ -7,7 +7,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { useOutline, usePrefix, useTree, useWorkbench } from '../../hooks'
 import { cx } from '../../utils'
 import { TextWidget } from '../TextWidget'
-import { OutlineNodeContext } from './context'
+import { OutlineNodeProvider } from './context'
 import { OutlineInsertion } from './Insertion'
 import { OutlineTreeNode } from './OutlineNode'
 
@@ -52,7 +52,7 @@ export const OutlineTreeWidget = observer((props: IOutlineTreeWidgetProps) => {
   if (!outline || !workspaceId) return null
 
   return (
-    <OutlineNodeContext.Provider value={{ renderTitle, renderActions }}>
+    <OutlineNodeProvider value={{ renderTitle, renderActions }}>
       <div className={cx(`${prefix}-container`, className)} style={style}>
         <div className={`${prefix}-header`}>
           <span className={`${prefix}-title`}>{props.title ?? <TextWidget token="outline.title" />}</span>
@@ -64,7 +64,7 @@ export const OutlineTreeWidget = observer((props: IOutlineTreeWidgetProps) => {
           </div>
         </div>
       </div>
-    </OutlineNodeContext.Provider>
+    </OutlineNodeProvider>
   )
 })
 

@@ -2,14 +2,14 @@ import type { TreeNode } from '@formvk/designable-core'
 import { ClosestPosition, CursorStatus } from '@formvk/designable-core'
 import { Icon } from '@formvk/designable-react-icons'
 import { observer } from '@formvk/reactive-react'
-import { useContext, useState } from 'react'
+import { useState } from 'react'
 import type { CSSProperties } from 'react'
 
 import { useCursor, useMoveHelper, usePrefix, useSelection } from '../../hooks'
 import { cx } from '../../utils'
 import { IconWidget } from '../IconWidget'
 import { NodeTitleWidget } from '../NodeTitleWidget'
-import { OutlineNodeContext } from './context'
+import { useOutlineNodeContext } from './context'
 
 export interface IOutlineTreeNodeProps {
   node: TreeNode
@@ -24,7 +24,7 @@ export interface IOutlineTreeNodeProps {
 export const OutlineTreeNode = observer((props: IOutlineTreeNodeProps) => {
   const { node, workspaceId } = props
   const prefix = usePrefix('outline-tree-node')
-  const ctx = useContext(OutlineNodeContext)
+  const ctx = useOutlineNodeContext(true)
   const selection = useSelection(workspaceId)
   const moveHelper = useMoveHelper(workspaceId)
   const cursor = useCursor()
@@ -85,10 +85,10 @@ export const OutlineTreeNode = observer((props: IOutlineTreeNodeProps) => {
         )}
         <span className={`${prefix}-icon`}>{renderIcon(node)}</span>
         <span className={`${prefix}-title`}>
-          {ctx.renderTitle ? ctx.renderTitle(node) : <NodeTitleWidget node={node} />}
+          {ctx?.renderTitle ? ctx.renderTitle(node) : <NodeTitleWidget node={node} />}
         </span>
         <span className={`${prefix}-actions`} data-click-stop-propagation>
-          {ctx.renderActions?.(node)}
+          {ctx?.renderActions?.(node)}
           {node !== node.root ? (
             <button
               type="button"

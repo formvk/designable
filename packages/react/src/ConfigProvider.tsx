@@ -2,10 +2,10 @@ import type { IDesignerIcons, IDesignerLocales } from '@formvk/designable-core'
 import type { I18n } from '@formvk/designable-i18n'
 import { createI18n, mergeLocales } from '@formvk/designable-i18n'
 import { each } from '@formvk/shared'
-import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 
-import { DesignerContext } from './context'
+import { DesignerProvider, useDesignerContext } from './context'
 import { defaultLocales } from './locales'
 import type { DesignerPosition, DesignerTheme, IDesignerContextValue, ResolvedTheme } from './types'
 import { cx } from './utils'
@@ -78,7 +78,7 @@ const createDesignerI18n = (locale?: string, fallbackLocale?: string, messages?:
  * 设计器 UI 配置。作为根节点时渲染全屏容器并注入主题与 CSS 变量。
  */
 export const ConfigProvider = (props: IConfigProviderProps) => {
-  const parent = useContext(DesignerContext)
+  const parent = useDesignerContext(true)
   const prefixCls = props.prefixCls ?? parent?.prefixCls ?? 'dr'
   const position = props.position ?? parent?.position ?? 'fixed'
   const rawTheme = props.theme ?? (parent ? parent.theme : 'light')
@@ -125,7 +125,7 @@ export const ConfigProvider = (props: IConfigProviderProps) => {
     [prefixCls, resolvedTheme, position, i18n, props.icons, parent?.icons]
   )
 
-  const content = <DesignerContext.Provider value={value}>{props.children}</DesignerContext.Provider>
+  const content = <DesignerProvider value={value}>{props.children}</DesignerProvider>
 
   if (parent) return content
 

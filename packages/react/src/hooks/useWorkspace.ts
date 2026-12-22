@@ -7,9 +7,8 @@ import type {
   Workspace,
 } from '@formvk/designable-core'
 import { useObserver } from '@formvk/reactive-react'
-import { useContext } from 'react'
 
-import { WorkspaceContext } from '../context'
+import { useWorkspaceContext } from '../context'
 import { useDesigner } from './useDesigner'
 
 export type HoverModel = IOperationModel['hover']
@@ -23,7 +22,7 @@ export type TransformHelperModel = IOperationModel['transformHelper']
  */
 export const useWorkspace = (workspaceId?: string): Workspace | undefined => {
   const designer = useDesigner()
-  const contextWorkspace = useContext(WorkspaceContext)
+  const contextWorkspace = useWorkspaceContext(true)
 
   return useObserver(() => {
     const id = workspaceId || contextWorkspace?.id

@@ -26,7 +26,7 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@formvk/shared": "^1.2.0-beta.4"
+    "@formvk/shared": "^1.2.0-beta.20"
   },
   "engines": {
     "node": ">=22.12.0"

@@ -1,5 +1,5 @@
 import type { TreeNode } from '@formvk/designable-core'
-import { createContext } from 'react'
+import { createContextHook } from '@formvk/react'
 import type { ReactNode } from 'react'
 
 export interface IOutlineNodeContext {
@@ -7,4 +7,4 @@ export interface IOutlineNodeContext {
   renderActions?: (node: TreeNode) => ReactNode
 }
 
-export const OutlineNodeContext = createContext<IOutlineNodeContext>({})
+export const [OutlineNodeProvider, useOutlineNodeContext] = createContextHook<IOutlineNodeContext>('OutlineNode')

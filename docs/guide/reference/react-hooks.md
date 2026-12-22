@@ -71,13 +71,13 @@ useI18n(): I18n
 useLocale(): string
 useText(): (token: string, defaultMessage?: string) => string
 useComponents(): IDesignerComponents
-useTreeNode(): TreeNode | null
+useTreeNode(): TreeNode
 useNodeIdProps(node?: { id: string }): { [name: string]: string | undefined }
 ```
 
 - `usePrefix('panel')` 返回 `'dr-panel'` 形式的类名前缀。
 - `useText` 返回翻译函数，第二个参数是缺失时的默认文案。
-- `useTreeNode` 读取最近的 `TreeNodeContext`，在物料组件内可获得自身节点。
+- `useTreeNode` 读取最近的 `TreeNodeProvider`（由 `TreeNodeWidget` 注入），在物料组件内可获得自身节点；缺少 Provider 时抛错，可传 `true` 安全读取。
 - `useNodeIdProps(node)` 生成 `{ [nodeIdAttrName]: node.id }`，用于手动标注节点 DOM。
 
 ```ts
@@ -104,5 +104,6 @@ useValidNodeOffsetRect(node?: TreeNode): IRect | undefined
 - hook 内部需要保持订阅时使用 `useObserver`，不要假设调用方已包裹 `observer`。
 - 物料组件通常不需要任何订阅 hook，引擎注入的 props 变化会由 `TreeNodeWidget` 触发重渲染。
 - 在 `Designer` 子树之外调用会抛错或返回 `undefined`（依赖 context）。
+- 上下文 hook 均由内核 `@formvk/react` 的 `createContextHook` 创建，支持按 key / selector 读取；非安全模式在缺少 Provider 时抛错，传 `true` 可安全读取并返回 `undefined`。
 
 更多背景见[响应式模型](/guide/explanation/reactivity)。

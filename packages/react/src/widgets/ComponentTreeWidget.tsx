@@ -3,8 +3,8 @@ import { observer } from '@formvk/reactive-react'
 import { createElement, Fragment, useEffect } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 
-import { DesignerComponentsContext, TreeNodeContext } from '../context'
-import { useComponents, useDesigner, usePrefix } from '../hooks'
+import { DesignerComponentsProvider, TreeNodeProvider, useComponents } from '../context'
+import { useDesigner, usePrefix } from '../hooks'
 import type { IDesignerComponents } from '../types'
 import { cx } from '../utils'
 
@@ -56,7 +56,7 @@ export const TreeNodeWidget = observer((props: ITreeNodeWidgetProps) => {
   }
 
   if (!node) return null
-  return <TreeNodeContext.Provider value={node}>{renderNode()}</TreeNodeContext.Provider>
+  return <TreeNodeProvider value={node}>{renderNode()}</TreeNodeProvider>
 })
 
 TreeNodeWidget.displayName = 'TreeNodeWidget'
@@ -82,9 +82,9 @@ export const ComponentTreeWidget = observer((props: IComponentTreeWidgetProps) =
       style={{ ...props.style, ...tree.props?.style }}
       {...{ [designer.props.nodeIdAttrName as string]: tree.id }}
     >
-      <DesignerComponentsContext.Provider value={components}>
+      <DesignerComponentsProvider value={components}>
         <TreeNodeWidget node={tree} />
-      </DesignerComponentsContext.Provider>
+      </DesignerComponentsProvider>
     </div>
   )
 })

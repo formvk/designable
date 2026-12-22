@@ -1,20 +1,9 @@
 import { useObserver } from '@formvk/reactive-react'
-import { useContext } from 'react'
 
-import { DesignerContext, DesignerComponentsContext, TreeNodeContext } from '../context'
-import type { IDesignerContextValue } from '../types'
+import { useComponents, useDesignerContext, useTreeNode } from '../context'
 import { useDesigner } from './useDesigner'
 
-/**
- * 获取 UI 配置（前缀、主题、i18n）。必须在 ConfigProvider / Designer 内部使用。
- */
-export const useDesignerContext = (): IDesignerContextValue => {
-  const context = useContext(DesignerContext)
-  if (!context) {
-    throw new Error('Designer UI context is missing, please wrap your tree with <ConfigProvider /> or <Designer />')
-  }
-  return context
-}
+export { useComponents, useDesignerContext, useTreeNode }
 
 export const usePrefix = (after = ''): string => {
   const { prefixCls } = useDesignerContext()
@@ -43,13 +32,9 @@ export const useText = () => {
   })
 }
 
-export const useComponents = () => useContext(DesignerComponentsContext)
-
-export const useTreeNode = () => useContext(TreeNodeContext)
-
 export const useNodeIdProps = (node?: { id: string }) => {
   const designer = useDesigner()
-  const target = useTreeNode()
+  const target = useTreeNode(true)
   return {
     [designer.props.nodeIdAttrName]: node ? node.id : target?.id,
   }

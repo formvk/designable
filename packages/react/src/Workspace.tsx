@@ -2,7 +2,7 @@ import { globalThisPolyfill } from '@formvk/shared'
 import { useMemo, useRef } from 'react'
 import type { ReactNode } from 'react'
 
-import { WorkspaceContext } from './context'
+import { WorkspaceProvider } from './context'
 import { useDesigner } from './hooks'
 
 export interface IWorkspaceProps {
@@ -41,7 +41,7 @@ export const Workspace = (props: IWorkspaceProps) => {
 
   if (!workspace) return null
 
-  return <WorkspaceContext.Provider value={workspace}>{children}</WorkspaceContext.Provider>
+  return <WorkspaceProvider value={workspace}>{children}</WorkspaceProvider>
 }
 
 Workspace.displayName = 'Workspace'

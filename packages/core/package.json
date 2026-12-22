@@ -28,17 +28,17 @@
   "dependencies": {
     "@formvk/designable-i18n": "workspace:0.1.0-beta.0",
     "@formvk/designable-shared": "workspace:0.1.0-beta.0",
-    "@formvk/reactive": "^1.2.0-beta.4",
-    "@formvk/shared": "^1.2.0-beta.4",
+    "@formvk/reactive": "^1.2.0-beta.20",
+    "@formvk/shared": "^1.2.0-beta.20",
     "@swc/helpers": "^0.5.24"
   },
   "devDependencies": {
-    "@formvk/path": "^1.2.0-beta.4",
-    "@formvk/schema": "^1.2.0-beta.4"
+    "@formvk/path": "^1.2.0-beta.20",
+    "@formvk/schema": "^1.2.0-beta.20"
   },
   "peerDependencies": {
-    "@formvk/path": "^1.2.0-beta.4",
-    "@formvk/schema": "^1.2.0-beta.4"
+    "@formvk/path": "^1.2.0-beta.20",
+    "@formvk/schema": "^1.2.0-beta.20"
   },
   "engines": {
     "node": ">=22.12.0"

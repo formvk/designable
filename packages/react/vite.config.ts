@@ -42,6 +42,7 @@ export default defineConfig({
         'react-dom',
         'react/jsx-runtime',
         'classnames',
+        '@formvk/react',
         '@formvk/reactive',
         '@formvk/reactive-react',
         '@formvk/shared',

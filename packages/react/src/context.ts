@@ -1,14 +1,14 @@
 import type { Engine, TreeNode, Workspace } from '@formvk/designable-core'
-import { createContext } from 'react'
+import { createContextHook } from '@formvk/react'
 
 import type { IDesignerComponents, IDesignerContextValue } from './types'
 
-export const DesignerContext = createContext<IDesignerContextValue | null>(null)
+export const [DesignerProvider, useDesignerContext] = createContextHook<IDesignerContextValue>('Designer')
 
-export const DesignerEngineContext = createContext<Engine | null>(null)
+export const [DesignerEngineProvider, useDesigner] = createContextHook<Engine>('DesignerEngine')
 
-export const WorkspaceContext = createContext<Workspace | null>(null)
+export const [WorkspaceProvider, useWorkspaceContext] = createContextHook<Workspace>('Workspace')
 
-export const TreeNodeContext = createContext<TreeNode | null>(null)
+export const [TreeNodeProvider, useTreeNode] = createContextHook<TreeNode>('TreeNode')
 
-export const DesignerComponentsContext = createContext<IDesignerComponents>({})
+export const [DesignerComponentsProvider, useComponents] = createContextHook<IDesignerComponents>('DesignerComponents')

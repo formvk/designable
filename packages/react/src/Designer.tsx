@@ -4,8 +4,8 @@ import { useEffect } from 'react'
 import type { ReactNode } from 'react'
 
 import { ConfigProvider } from './ConfigProvider'
-import { DesignerEngineContext } from './context'
-import { useDesigner, useDesignerContext } from './hooks'
+import { DesignerEngineProvider, useDesignerContext } from './context'
+import { useDesigner } from './hooks'
 import { DesignerPluginProvider } from './plugins'
 import type { IDesignerProps } from './types'
 import { GhostWidget } from './widgets/GhostWidget'
@@ -54,13 +54,13 @@ export const Designer = (props: IDesignerProps) => {
   const { engine, children, plugins, ...config } = props
   return (
     <ConfigProvider {...config}>
-      <DesignerEngineContext.Provider value={engine}>
+      <DesignerEngineProvider value={engine}>
         <DesignerPluginProvider plugins={plugins}>
           <DesignerShell engine={engine} icons={config.icons}>
             {children}
           </DesignerShell>
         </DesignerPluginProvider>
-      </DesignerEngineContext.Provider>
+      </DesignerEngineProvider>
     </ConfigProvider>
   )
 }

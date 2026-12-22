@@ -1,18 +1,8 @@
-import type { Engine, Registry } from '@formvk/designable-core'
-import { useContext } from 'react'
+import type { Registry } from '@formvk/designable-core'
 
-import { DesignerEngineContext } from '../context'
+import { useDesigner } from '../context'
 
-/**
- * 获取设计器引擎。必须在 Designer 内部使用。
- */
-export const useDesigner = (): Engine => {
-  const engine = useContext(DesignerEngineContext)
-  if (!engine) {
-    throw new Error('useDesigner must be used inside <Designer /> (DesignerEngineContext is missing)')
-  }
-  return engine
-}
+export { useDesigner }
 
 export const useWorkbench = () => useDesigner().workbench
 

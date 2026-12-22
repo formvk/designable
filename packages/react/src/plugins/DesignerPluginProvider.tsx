@@ -1,13 +1,15 @@
-import { createContext, useContext, useLayoutEffect, useState } from 'react'
+import { createContextHook } from '@formvk/react'
+import { useLayoutEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { useDesigner } from '../hooks'
 import { createSlotRegistry } from './SlotRegistry'
 import type { IDesignerPipeline, IDesignerPlugin, IDesignerSlotEntry, IDesignerSlotRegistry } from './types'
 
-const DesignerPluginContext = createContext<IDesignerSlotRegistry | null>(null)
+const [DesignerSlotRegistryProvider, useDesignerSlotRegistryContext] =
+  createContextHook<IDesignerSlotRegistry>('DesignerSlotRegistry')
 
-export const useDesignerSlotRegistry = () => useContext(DesignerPluginContext)
+export const useDesignerSlotRegistry = (): IDesignerSlotRegistry | null => useDesignerSlotRegistryContext(true) ?? null
 
 export interface IDesignerPluginProviderProps {
   plugins?: IDesignerPlugin[]
@@ -56,7 +58,7 @@ export const DesignerPluginProvider = (props: IDesignerPluginProviderProps) => {
     }
   }, [engine, registry, props.plugins])
 
-  return <DesignerPluginContext.Provider value={registry}>{props.children}</DesignerPluginContext.Provider>
+  return <DesignerSlotRegistryProvider value={registry}>{props.children}</DesignerSlotRegistryProvider>
 }
 
 DesignerPluginProvider.displayName = 'DesignerPluginProvider'
