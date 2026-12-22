@@ -251,10 +251,10 @@ importers:
   packages/core:
     dependencies:
       '@formvk/designable-i18n':
-        specifier: workspace:2.0.0-beta.6
+        specifier: workspace:0.0.1
         version: link:../i18n
       '@formvk/designable-shared':
-        specifier: workspace:2.0.0-beta.6
+        specifier: workspace:0.0.1
         version: link:../shared
       '@formvk/reactive':
         specifier: 1.2.0-beta.4
@@ -285,16 +285,16 @@ importers:
   packages/react:
     dependencies:
       '@formvk/designable-core':
-        specifier: workspace:2.0.0-beta.6
+        specifier: workspace:0.0.1
         version: link:../core
       '@formvk/designable-i18n':
-        specifier: workspace:2.0.0-beta.6
+        specifier: workspace:0.0.1
         version: link:../i18n
       '@formvk/designable-react-icons':
-        specifier: workspace:2.0.0-beta.6
+        specifier: workspace:0.0.1
         version: link:../react-icons
       '@formvk/designable-shared':
-        specifier: workspace:2.0.0-beta.6
+        specifier: workspace:0.0.1
         version: link:../shared
       '@formvk/reactive':
         specifier: 1.2.0-beta.4
