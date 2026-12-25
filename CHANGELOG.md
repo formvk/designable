@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.1.0-beta.3](https://github.com/formvk/designable/compare/v0.1.0-beta.2...v0.1.0-beta.3) (2026-12-25)
+
+### Features
+
+- 为设置面板和复合面板添加宽度调整功能及相关样式文档 ([9064888](https://github.com/formvk/designable/commit/90648881497da1ae2c152cee2e03285c9b7cc0ce))
+
 # [0.1.0-beta.2](https://github.com/formvk/designable/compare/v0.1.0-beta.1...v0.1.0-beta.2) (2026-12-25)
 
 ### Features
