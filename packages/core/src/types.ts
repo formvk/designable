@@ -66,7 +66,7 @@ export type ITranslate = {
   }
 }
 
-export interface IDesignerProps {
+export interface IDesignerProps<P extends object = any> {
   package?: string //npm包名
   registry?: string //web npm注册平台地址
   version?: string //semver版本号
@@ -84,18 +84,20 @@ export interface IDesignerProps {
   selfRenderChildren?: boolean //是否自己渲染子节点
   propsSchema?: ISchema //Formily JSON Schema
   defaultProps?: any //默认属性
-  getDragNodes?: (node: TreeNode) => TreeNode | TreeNode[] //拦截转换Drag节点
-  getDropNodes?: (node: TreeNode, parent: TreeNode) => TreeNode | TreeNode[] //拦截转换Drop节点
-  getComponentProps?: (node: TreeNode) => any //拦截属性
-  allowAppend?: (target: TreeNode, sources?: TreeNode[]) => boolean
-  allowSiblings?: (target: TreeNode, sources?: TreeNode[]) => boolean
+  getDragNodes?: (node: TreeNode<P>) => TreeNode | TreeNode[] //拦截转换Drag节点
+  getDropNodes?: (node: TreeNode<P>, parent: TreeNode) => TreeNode | TreeNode[] //拦截转换Drop节点
+  getComponentProps?: (node: TreeNode<P>) => any //拦截属性
+  allowAppend?: (target: TreeNode<P>, sources?: TreeNode[]) => boolean
+  allowSiblings?: (target: TreeNode<P>, sources?: TreeNode[]) => boolean
   allowDrop?: (target: TreeNode) => boolean
   [key: string]: any
 }
 
 export type IDesignerPropsMap = Record<string, IDesignerProps>
 
-export type IDesignerControllerProps = IDesignerProps | ((node: TreeNode) => IDesignerProps)
+export type IDesignerControllerProps<P extends object = any> =
+  | IDesignerProps<P>
+  | ((node: TreeNode<P>) => IDesignerProps<P>)
 
 export type IDesignerControllerPropsMap = Record<string, IDesignerControllerProps>
 export interface IDesignerLocales {
@@ -125,19 +127,19 @@ export type IDesignerLanguageStore = IDesignerStore<string>
 
 export type WorkbenchTypes = 'DESIGNABLE' | 'PREVIEW' | 'JSONTREE' | 'MARKUP' | (string & {})
 
-export interface IBehavior {
+export interface IBehavior<P extends object = any> {
   name: string
   extends?: string[]
-  selector: (node: TreeNode) => boolean
-  designerProps?: IDesignerControllerProps
+  selector: (node: TreeNode<P>) => boolean
+  designerProps?: IDesignerControllerProps<P>
   designerLocales?: IDesignerLocales
 }
 
-export interface IBehaviorCreator {
+export interface IBehaviorCreator<P extends object = any> {
   name: string
   extends?: string[]
-  selector: string | ((node: TreeNode) => boolean)
-  designerProps?: IDesignerControllerProps
+  selector: string | ((node: TreeNode<P>) => boolean)
+  designerProps?: IDesignerControllerProps<P>
   designerLocales?: IDesignerLocales
 }
 
@@ -149,9 +151,9 @@ export type IBehaviorLike = IBehavior[] | IBehaviorHost
 
 export type SourceType = 'Inputs' | 'Layouts' | 'Arrays' | 'Displays' | 'Others' | (string & {})
 
-export interface IResource extends IResourceCreator {
+export interface IResource<P extends object = any> extends IResourceCreator<P> {
   type: SourceType
-  node: TreeNode
+  node: TreeNode<P>
 }
 
 export interface IResourceHost {
@@ -160,11 +162,11 @@ export interface IResourceHost {
 
 export type IResourceLike = IResource[] | IResourceHost
 
-export interface IResourceCreator {
+export interface IResourceCreator<P extends object = any> {
   title?: string | IDesignerMiniLocales
   description?: string | IDesignerMiniLocales
   icon?: any
   thumb?: string
   span?: number
-  elements?: ITreeNode[]
+  elements?: ITreeNode<P>[]
 }

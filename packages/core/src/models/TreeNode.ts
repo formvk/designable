@@ -26,15 +26,15 @@ import type {
   MaybePromise,
 } from './Pipeline'
 
-export interface ITreeNode {
+export interface ITreeNode<P extends object = any> {
   componentName: string
   sourceName?: string
   operation?: Operation
   hidden?: boolean
   isSourceNode?: boolean
   id?: string
-  props: Record<string | number | symbol, any>
-  children?: ITreeNode[]
+  props: P
+  children?: ITreeNode<P>[]
 }
 
 export interface INodeFinder {
@@ -133,7 +133,7 @@ const resolveDesignerProps = (node: TreeNode, props: IDesignerControllerProps) =
   return props
 }
 
-export class TreeNode {
+export class TreeNode<P extends object = any> {
   parent: TreeNode
 
   root: TreeNode
@@ -150,13 +150,13 @@ export class TreeNode {
 
   sourceName = ''
 
-  @reactive accessor props: Required<ITreeNode>['props'] = {}
+  @reactive accessor props: P = {} as P
 
   @shallow accessor children: TreeNode[] = []
 
   isSelfSourceNode: boolean
 
-  constructor(node: ITreeNode, parent?: TreeNode) {
+  constructor(node: ITreeNode<P>, parent?: TreeNode) {
     if (node instanceof TreeNode) {
       return node
     }
@@ -178,9 +178,9 @@ export class TreeNode {
   }
 
   @computed
-  get designerProps(): IDesignerProps {
+  get designerProps(): IDesignerProps<P> {
     const behaviors = this.operation?.engine.registry.getDesignerBehaviors(this) ?? []
-    const designerProps: IDesignerProps = behaviors.reduce((buf, pattern) => {
+    const designerProps: IDesignerProps<P> = behaviors.reduce((buf, pattern) => {
       if (!pattern.designerProps) return buf
       Object.assign(buf, resolveDesignerProps(this, pattern.designerProps))
       return buf
@@ -778,7 +778,7 @@ export class TreeNode {
     )
   }
 
-  from(node?: ITreeNode): Promise<void> {
+  from(node?: ITreeNode<P>): Promise<void> {
     if (!node) return Promise.resolve()
     const operation = this.operation
     const pipeline = operation?.engine?.pipeline
@@ -798,7 +798,7 @@ export class TreeNode {
     ).then(() => undefined)
   }
 
-  private executeFrom(node: ITreeNode) {
+  private executeFrom(node: ITreeNode<P>) {
     const operation = this.operation
     if (!operation) return
     const context: IDeserializeContext = {
@@ -823,7 +823,7 @@ export class TreeNode {
     })
   }
 
-  private applyNode(node?: ITreeNode) {
+  private applyNode(node?: ITreeNode<P>) {
     if (!node) return
     if (node.id && node.id !== this.id) {
       const operation = this.root?.rootOperation
@@ -835,7 +835,7 @@ export class TreeNode {
     if (node.componentName) {
       this.componentName = node.componentName
     }
-    this.props = node.props ?? {}
+    this.props = node.props ?? ({} as P)
     if (node.hidden) {
       this.hidden = node.hidden
     }

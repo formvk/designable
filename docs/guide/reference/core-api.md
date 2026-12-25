@@ -9,8 +9,13 @@
 createDesigner(props?: Partial<IEngineProps<Engine>>): Engine
 reportError(error: unknown): void
 
-createBehavior(...behaviors: Array<IBehaviorCreator | IBehaviorCreator[]>): IBehavior[]
-createResource(type: SourceType | IResourceCreator, ...sources: IResourceCreator[]): IResource[]
+createBehavior<P extends object = any>(
+  ...behaviors: Array<IBehaviorCreator<P> | IBehaviorCreator<P>[]>
+): IBehavior<P>[]
+createResource<P extends object = any>(
+  type: SourceType | IResourceCreator<P>,
+  ...sources: IResourceCreator<P>[]
+): IResource<P>[]
 createLocales(...packages: IDesignerLocales[]): IDesignerLocales
 
 isBehaviorHost(value: any): value is IBehaviorHost
@@ -172,7 +177,7 @@ class Operation {
 属性与派生值：
 
 ```ts
-class TreeNode {
+class TreeNode<P extends object = any> {
   parent: TreeNode
   root: TreeNode
   id: string
@@ -180,12 +185,12 @@ class TreeNode {
   sourceName: string
   @shallowRef accessor hidden: boolean
   @shallowRef accessor componentName: string
-  @reactive accessor props: Record<string | number | symbol, any>
+  @reactive accessor props: P
   @shallow accessor children: TreeNode[]
 
-  constructor(node: ITreeNode, parent?: TreeNode)
+  constructor(node: ITreeNode<P>, parent?: TreeNode)
 
-  @computed get designerProps(): IDesignerProps
+  @computed get designerProps(): IDesignerProps<P>
   @computed get designerLocales(): IDesignerLocales
 
   get previous(): TreeNode | undefined
@@ -261,7 +266,7 @@ insertChildren(start: number, ...nodes: TreeNode[]): Promise<TreeNode[]>
 setChildren(...nodes: TreeNode[]): Promise<TreeNode[]>
 remove(): Promise<void>
 clone(parent?: TreeNode): Promise<TreeNode>
-from(node?: ITreeNode): Promise<void>
+from(node?: ITreeNode<P>): Promise<void>
 resetNodesParent(nodes: TreeNode[], parent: TreeNode): Promise<TreeNode[]>
 
 takeSnapshot(type?: string): void
@@ -638,15 +643,15 @@ type WorkbenchTypes = 'DESIGNABLE' | 'PREVIEW' | 'JSONTREE' | 'MARKUP' | (string
 
 type SourceType = 'Inputs' | 'Layouts' | 'Arrays' | 'Displays' | 'Others' | (string & {})
 
-interface ITreeNode {
+interface ITreeNode<P extends object = any> {
   componentName: string
   sourceName?: string
   operation?: Operation
   hidden?: boolean
   isSourceNode?: boolean
   id?: string
-  props: Record<string | number | symbol, any>
-  children?: ITreeNode[]
+  props: P
+  children?: ITreeNode<P>[]
 }
 
 interface IOperation {

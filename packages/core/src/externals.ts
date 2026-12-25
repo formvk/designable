@@ -38,9 +38,11 @@ export const createLocales = (...packages: IDesignerLocales[]) => {
   return results
 }
 
-export const createBehavior = (...behaviors: Array<IBehaviorCreator | IBehaviorCreator[]>): IBehavior[] => {
+export const createBehavior = <P extends object = any>(
+  ...behaviors: Array<IBehaviorCreator<P> | IBehaviorCreator<P>[]>
+): IBehavior<P>[] => {
   return behaviors.reduce((buf: any[], behavior) => {
-    if (isArr(behavior)) return buf.concat(createBehavior(...behavior))
+    if (isArr(behavior)) return buf.concat(createBehavior<P>(...behavior))
     const { selector } = behavior || {}
     if (!selector) return buf
     if (typeof selector === 'string') {
@@ -50,24 +52,27 @@ export const createBehavior = (...behaviors: Array<IBehaviorCreator | IBehaviorC
   }, [])
 }
 
-export function createResource(type: SourceType | IResourceCreator, ...sources: IResourceCreator[]): IResource[] {
+export function createResource<P extends object = any>(
+  type: SourceType | IResourceCreator<P>,
+  ...sources: IResourceCreator<P>[]
+): IResource<P>[] {
   let _type = 'Others'
   if (typeof type === 'object') {
     sources.unshift(type)
   } else {
     _type = type
   }
-  return sources.reduce<IResource[]>((buf, source) => {
+  return sources.reduce<IResource<P>[]>((buf, source) => {
     return buf.concat({
       ...source,
       type: _type,
-      node: new TreeNode({
+      node: new TreeNode<P>({
         componentName: '$$ResourceNode$$',
         isSourceNode: true,
         children: source.elements || [],
-        props: {},
+        props: {} as P,
       }),
-    })
+    } as IResource<P>)
   }, [])
 }
 

@@ -51,6 +51,8 @@ const InputBehavior = createBehavior({
 - `selector`：字符串会匹配 `node.componentName`；也可以传 `(node) => boolean` 做动态匹配。
 - `designerLocales.title` 决定节点标题（`node.getMessage('title')`）。
 
+`createBehavior<Props>(...)` 可传入节点 `props` 类型，使 `selector` 与 `designerProps` 回调中的 `node.props` 获得类型约束。
+
 ## 步骤 3：定义 Resource
 
 ```ts
@@ -63,7 +65,7 @@ export const inputResource = createResource('Displays', {
 })
 ```
 
-`createResource(type, ...items)` 的第一个参数是资源分组名。`elements` 中每一行都会被拖入画布生成一个节点。
+`createResource(type, ...items)` 的第一个参数是资源分组名。`elements` 中每一行都会被拖入画布生成一个节点。`createResource<Props>(...)` 可传入节点 `props` 类型，约束 `elements` 中每个节点的 `props` 以及返回资源节点 `node.props` 的类型。
 
 ## 步骤 4：注册到画布
 
