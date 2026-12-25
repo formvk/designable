@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "formvk-form-dev": {
+      "commit": "169cf7c13685537e0cf9ecf21aaeaa2d1243e065",
+      "computedHash": "4121cd8dfd992f4e0d487ef4dada7a242a4f4147187176d71b368ace51fc1471",
+      "skillPath": "skills/formvk-form-dev/SKILL.md",
+      "source": "formvk/core",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
