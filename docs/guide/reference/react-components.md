@@ -142,12 +142,24 @@ interface IViewPanelProps {
 interface ISettingPanelProps {
   title?: ReactNode
   extra?: ReactNode
+  className?: string
+  style?: CSSProperties
   children?: ReactNode
 }
 ```
 
 `ViewPanel` 只在 `workbench.type` 与自身 `type` 相同时渲染 children，可用于 `DESIGNABLE`、`PREVIEW`、
 `JSONTREE`、`MARKUP`。
+
+`SettingsPanel` 与 `CompositePanel` 的内容区支持拖动边缘调整宽度，最小/最大宽度可通过 CSS 变量覆盖：
+
+| 面板             | 最小宽度变量                     | 最大宽度变量                     | 默认范围          |
+| ---------------- | -------------------------------- | -------------------------------- | ----------------- |
+| `SettingsPanel`  | `--dr-settings-panel-min-width`  | `--dr-settings-panel-max-width`  | `240px` ~ `600px` |
+| `CompositePanel` | `--dr-composite-panel-min-width` | `--dr-composite-panel-max-width` | `200px` ~ `600px` |
+
+可通过 `ConfigProvider` 的 `variables`（如 `{ 'dr-settings-panel-min-width': '280px' }`）、组件 `style`
+或自定义 CSS 覆盖。
 
 ## Widgets
 

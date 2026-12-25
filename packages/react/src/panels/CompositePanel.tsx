@@ -7,6 +7,7 @@ import { DesignerSlot, DESIGNER_SLOTS } from '../plugins'
 import type { IRenderCompositeHeaderActionsProps, IRenderCompositeNavItemProps } from '../plugins'
 import { cx } from '../utils'
 import { TextWidget } from '../widgets/TextWidget'
+import { useResizableWidth } from './useResizableWidth'
 
 export interface ICompositePanelProps {
   direction?: 'left' | 'right'
@@ -152,6 +153,29 @@ export const CompositePanel = (props: ICompositePanelProps) => {
 
   const currentItem = items.find(item => item.key === activeKey)
   const content = currentItem?.raw.props.children
+  const {
+    targetRef,
+    resizing,
+    onResizeStart,
+    style: contentStyle,
+  } = useResizableWidth({
+    edge: direction === 'right' ? 'left' : 'right',
+    defaultWidth: 280,
+    defaultMinWidth: 200,
+    defaultMaxWidth: 600,
+    minWidthVars: [
+      '--dr-composite-panel-min-width',
+      '--dr-composite-panel-content-min-width',
+      '--dr-composite-panel-width-min',
+      '--dr-composite-min-width',
+    ],
+    maxWidthVars: [
+      '--dr-composite-panel-max-width',
+      '--dr-composite-panel-content-max-width',
+      '--dr-composite-panel-width-max',
+      '--dr-composite-max-width',
+    ],
+  })
 
   const toggleItem = (key: number | string) => {
     if (key === activeKey) {
@@ -193,7 +217,21 @@ export const CompositePanel = (props: ICompositePanelProps) => {
         })}
       </div>
       {visible && content ? (
-        <div className={cx(`${prefix}-tabs-content`, { [`${prefix}-tabs-content-pinning`]: pinning })}>
+        <div
+          ref={targetRef}
+          className={cx(`${prefix}-tabs-content`, {
+            [`${prefix}-tabs-content-pinning`]: pinning,
+            [`${prefix}-tabs-content-resizing`]: resizing,
+          })}
+          style={contentStyle}
+        >
+          <div
+            className={`${prefix}-resize-trigger`}
+            role="separator"
+            aria-orientation="vertical"
+            onMouseDown={onResizeStart}
+            onPointerDown={onResizeStart}
+          />
           <div className={`${prefix}-tabs-header`}>
             <div className={`${prefix}-tabs-header-title`}>
               <TextWidget>{currentItem.title}</TextWidget>
