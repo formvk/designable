@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.1.0-beta.2](https://github.com/formvk/designable/compare/v0.1.0-beta.1...v0.1.0-beta.2) (2026-12-25)
+
+### Features
+
+- 为 createBehavior、createResource 和 TreeNode 添加泛型类型支持 ([4a2b8d5](https://github.com/formvk/designable/commit/4a2b8d5ff21dfc443a29856fd9b7061db7c4bb8e))
+
 # [0.1.0-beta.1](https://github.com/formvk/designable/compare/v0.1.0-beta.0...v0.1.0-beta.1) (2026-12-22)
 
 **Note:** Version bump only for package @formvk/designable-core
