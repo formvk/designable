@@ -26,7 +26,7 @@
     "test": "vitest"
   },
   "devDependencies": {
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.4",
     "react": "^19.3.1"
   },
   "peerDependencies": {
